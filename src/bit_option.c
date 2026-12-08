@@ -25,3 +25,33 @@ int leftMove(int a, int number)
 {
     return -1;
 }
+uint32_t bit_set(uint32_t x, uint8_t n)
+{
+    return x|(UINT32_C(1)<<n);
+}
+uint32_t bit_clear(uint32_t x, uint8_t n)
+{
+    return (x&~(UINT32_C(1)<<n));
+}
+uint32_t bit_toggle(uint32_t x, uint8_t n)
+{
+    return x^(UINT32_C(1)<<n);
+}
+uint8_t  bit_get(uint32_t x, uint8_t n)
+{
+    return  (x>>n)&1u;
+}
+uint8_t count_1(uint32_t x)
+{
+    uint8_t cnt = 0;
+  while(x)
+  {
+    cnt++;
+    x &= x-1;
+  }
+  return cnt;
+}
+bool is_power_of_two(uint32_t x)
+{
+     return x != 0 && (x & (x - 1)) == 0;
+}
